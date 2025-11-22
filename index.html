@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Gemini Chess — Play vs AI</title>
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <header class="topbar" role="banner" aria-label="Game toolbar">
+      <div class="brand">
+        <div class="dot" aria-hidden="true"></div>
+        <div class="room">
+          <div class="title">Gemini Chess Arena</div>
+          <div class="sub">You vs Gemini • Rapid 10+0 • configurable strength</div>
+        </div>
+      </div>
+      <nav class="icons" aria-label="Menu">
+        <div class="icon" title="Notifications">🔔</div>
+        <div class="icon" title="Profile">👤</div>
+        <div class="icon" title="Settings">⚙️</div>
+      </nav>
+    </header>
+
+    <main class="app" role="main">
+      <section class="board-frame" role="region" aria-label="Chessboard">
+        <div class="board" id="board"></div>
+        <div class="labels" aria-hidden="true">
+          <div class="files-top">
+            <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+          </div>
+          <div class="files-bottom">
+            <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span><span>f</span><span>g</span><span>h</span>
+          </div>
+          <div class="ranks-left">
+            <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+          </div>
+          <div class="ranks-right">
+            <span>8</span><span>7</span><span>6</span><span>5</span><span>4</span><span>3</span><span>2</span><span>1</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <section class="sheet" role="complementary" aria-label="Moves and chat">
+      <div class="sheet-head">
+        <div class="opponent">
+          <div class="opp-avatar" aria-hidden="true">🤖</div>
+          <div>Gemini AI • strength slider soon</div>
+        </div>
+        <div class="latency">⏱️ <span>Ready</span></div>
+      </div>
+
+      <div class="stack">
+        <section class="api-card" aria-label="Gemini API key">
+          <div class="api-card__header">
+            <div>
+              <div class="api-card__title">Connect your Gemini key</div>
+              <div class="api-card__subtitle">Stored locally so you can play against the model.</div>
+            </div>
+            <div class="chip" title="Key help">🔑</div>
+          </div>
+          <form id="apiKeyForm" class="api-card__form">
+            <label class="api-card__label" for="apiKeyInput">Gemini API key</label>
+            <div class="api-card__controls">
+              <input
+                id="apiKeyInput"
+                name="apiKey"
+                class="api-card__input"
+                type="password"
+                autocomplete="off"
+                placeholder="Paste your key here"
+                required
+              />
+              <div class="api-card__actions">
+                <button type="submit" class="button button-primary">Save key</button>
+                <button type="button" class="button" id="clearKey">Remove</button>
+              </div>
+            </div>
+            <p class="api-card__status" id="apiKeyStatus">Key not saved yet.</p>
+          </form>
+        </section>
+
+        <div class="sheet-body">
+          <aside class="movescol" aria-label="Movement history">
+            <div class="moves-head">History</div>
+            <div class="moves">
+              <ul id="movesList"></ul>
+            </div>
+          </aside>
+
+          <div class="chatcol">
+            <div class="chatlog" id="chatlog" aria-live="polite">
+              <div class="sys">Gemini is ready</div>
+              <div class="row them"><div class="bubble">I'll play as black. Your move!</div></div>
+              <div class="stamp">Today • 19:42</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer" aria-label="Chat toolbar (visual)">
+          <div class="chip" title="Emoji">😊</div>
+          <div class="placeholder">Message opponent…</div>
+          <div class="spacer"></div>
+          <div class="send" title="Send">🡲</div>
+          <div class="mic" title="Voice">🎤</div>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
